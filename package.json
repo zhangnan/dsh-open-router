@@ -1,0 +1,51 @@
+{
+  "name": "dsh-open-router",
+  "version": "1.7.0",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "dsh": ">=0.3.0-rc.2 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ],
+      "platform": "web"
+    }
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "dashboard.js",
+    "keys.js",
+    "market.js",
+    "prices.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "activity.js",
+    "strategy.js",
+    "reasoning.js",
+    "README.en.md",
+    "docs/dashboard.png",
+    "docs/routing.png"
+  ],
+  "scripts": {
+    "test": "node --test *.test.js",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

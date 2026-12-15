@@ -1,0 +1,633 @@
+.orx {
+  --line: color-mix(in srgb, currentColor 12%, transparent);
+  --wash: color-mix(in srgb, currentColor 4%, transparent);
+  --blue: #3975e8;
+  font:
+    13px/1.55 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: 8px 3px 28px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+  max-height: 100%;
+}
+.orx * {
+  box-sizing: border-box;
+}
+.orx button,
+.orx select,
+.orx input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+  background: transparent;
+  min-width: 0;
+}
+.orx button,
+.orx summary {
+  cursor: pointer;
+}
+.orx button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.orx button:hover:not(:disabled),
+.orx button[aria-pressed='true'],
+.orx .oractive {
+  background: #4a87fa19;
+  color: var(--blue);
+}
+.orx small,
+.ormeta {
+  font-size: 12px;
+  opacity: 0.72;
+  display: block;
+}
+.ormeta {
+  margin: 6px 0 10px;
+}
+.orwarn {
+  color: #c67c16;
+  font-size: 12px;
+}
+.orline,
+.orwide {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.orx .orwide {
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+}
+.orwide span,
+.orx td button {
+  color: var(--blue);
+}
+.orgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 10px 0;
+}
+.orcard {
+  padding: 10px 12px;
+  background: var(--wash);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.orcard:first-child {
+  background: #4886ff16;
+}
+.orcard:first-child strong {
+  color: var(--blue);
+}
+.orcard strong {
+  font-size: clamp(15px, 1.4vw, 20px);
+  display: block;
+  letter-spacing: -0.5px;
+}
+.orbox {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 6px 0;
+}
+.orbox form {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+}
+.orbox > input,
+.oritem {
+  width: 100%;
+  text-align: left;
+}
+.orx .oritem {
+  border: 0;
+}
+.orx details {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.orx label input {
+  width: 68px;
+}
+.orx select {
+  max-width: 70%;
+}
+.orbar {
+  margin: 14px 0 7px;
+}
+.orbar input {
+  width: 138px;
+}
+.orbar button,
+.orx th button,
+.orx td button {
+  border: none;
+}
+.orbar button {
+  padding: 6px 10px;
+}
+.ortable {
+  max-height: 390px;
+  overflow: auto;
+  margin: 5px 0 10px;
+}
+.orx table {
+  font-size: 12px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+.orx th,
+.orx td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.orx th {
+  position: sticky;
+  top: 0;
+  background: var(--dsw-alias-bg-base, Canvas);
+  z-index: 1;
+}
+.orx th button,
+.orx td button {
+  padding: 3px 1px;
+}
+.orx th:first-child,
+.orx td:first-child {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 96px;
+  max-width: 160px;
+}
+.orx tr:hover {
+  background: var(--wash);
+}
+.orx .orprimary {
+  background: var(--blue);
+  color: white;
+}
+.orbox .orline + small {
+  margin-top: 8px;
+}
+
+.or-market-page {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 44px);
+}
+.or-market-page .orx {
+  margin: 0 auto;
+  max-width: 1100px;
+  max-height: none;
+  overflow: visible;
+  font-size: 14px;
+}
+.or-market-page .orgrid {
+  gap: 12px;
+  margin: 16px 0;
+}
+.or-market-page .orcard {
+  padding: 14px 16px;
+}
+.or-market-page .orcard strong {
+  font-size: 23px;
+}
+.or-market-page .ortable {
+  max-height: max(360px, 54vh);
+}
+.or-market-page table {
+  font-size: 13px;
+}
+.or-market-page .orx :is(td, th) {
+  padding: 8px;
+}
+.or-market-page .orx td:first-child {
+  max-width: 235px;
+}
+.or-market-page .orbar input {
+  width: min(220px, 100%);
+}
+@media (max-width: 580px) {
+  .or-market-page .orcard {
+    padding: 8px;
+  }
+  .or-market-page .orcard strong {
+    font-size: 16px;
+  }
+  .or-market-page .orgrid {
+    gap: 5px;
+  }
+}
+.orofficial {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.orofficial a {
+  font-size: 12px;
+  color: var(--blue);
+}
+.orofficial table {
+  margin: 5px 0 9px;
+}
+.orofficial tbody td:last-child {
+  color: var(--blue);
+}
+.orofficial small {
+  white-space: normal;
+}
+.orx .ortable {
+  container-type: inline-size;
+  --or-name: clamp(105px, 24cqi, 212px);
+  --or-base: var(--dsw-alias-bg-base, Canvas);
+  isolation: isolate;
+}
+.orx .ortable tr > :is(th, td):nth-child(-n + 2) {
+  position: sticky;
+  z-index: 1;
+  background: var(--or-base);
+}
+.orx .ortable tr > :is(th, td):first-child {
+  left: 0;
+  min-width: var(--or-name);
+  width: var(--or-name);
+  max-width: var(--or-name);
+  box-sizing: border-box;
+}
+.orx .ortable tr > :is(th, td):nth-child(2) {
+  left: var(--or-name);
+  min-width: 87px;
+  font-weight: 600;
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+}
+.orx .ortable tr.oractive > td:nth-child(-n + 2) {
+  background: color-mix(in srgb, var(--blue) 10%, var(--or-base));
+}
+.orx .ortable thead tr > th {
+  z-index: 2;
+}
+.orx .ortable thead tr > th:nth-child(-n + 2) {
+  z-index: 3;
+}
+.ort {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding: 18px 2px 4px;
+  container-type: inline-size;
+}
+.ort > .orline > b {
+  font-size: 15px;
+}
+.ort .otbuttons,
+.ort .otseg,
+.ort .ottools,
+.ort .otlegend,
+.ort .otdetail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ort .ottools {
+  justify-content: space-between;
+  margin: 16px 0 7px;
+}
+.ort .ottools select {
+  max-width: none;
+}
+.ort .otseg {
+  background: var(--wash);
+  border-radius: 10px;
+  padding: 3px;
+}
+.ort .otseg button,
+.ort .otlegend button {
+  border: 0;
+}
+.ort .otseg button[aria-pressed='true'] {
+  background: var(--dsw-alias-bg-base, Canvas);
+  box-shadow: 0 1px 5px #0001;
+  color: var(--blue);
+}
+.ort .otcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  margin: 14px 0 20px;
+  gap: 9px;
+}
+.ort .otcards button {
+  text-align: left;
+  padding: 12px;
+  background: var(--wash);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.ort .otcards button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--tint) 7%, transparent);
+  color: inherit;
+  border-color: var(--tint);
+}
+.ort .otcards span {
+  font-size: 12px;
+  opacity: 0.77;
+}
+.ort .otcards strong {
+  display: block;
+  font-size: clamp(15px, 2cqi, 20px);
+  margin: 3px 0 10px;
+  letter-spacing: -0.4px;
+}
+.ort .otcards div {
+  display: flex;
+  height: 30px;
+  gap: 2px;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--line);
+}
+.ort .otcards i {
+  flex: 1;
+  background: var(--tint);
+  border-radius: 2px 2px 0 0;
+  opacity: 0.8;
+}
+.otplot {
+  display: flex;
+  gap: 10px;
+  margin: 20px 8px 35px 0;
+  height: 180px;
+}
+.otaxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 11px;
+  opacity: 0.65;
+  margin: -8px 0;
+}
+.otgraph {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  border-block: 1px dashed var(--line);
+  cursor: crosshair;
+  outline-offset: 4px;
+  background: linear-gradient(
+    transparent calc(50% - 0.5px),
+    var(--line) 50%,
+    transparent calc(50% + 0.5px)
+  );
+}
+.otgraph > small {
+  position: absolute;
+  bottom: -25px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.otcol {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column-reverse;
+  align-items: center;
+  min-width: 0;
+}
+.otcol i {
+  width: 76%;
+  max-width: 42px;
+}
+.otcol i:last-child {
+  border-radius: 3px 3px 0 0;
+}
+.othot {
+  background: #487af01a;
+}
+.otline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.ottip {
+  pointer-events: none;
+  position: absolute;
+  top: 4px;
+  z-index: 2;
+  background: #17243b;
+  color: white;
+  font-size: 12px;
+  max-width: 48%;
+  word-break: break-word;
+  padding: 9px 12px;
+  border-radius: 9px;
+  box-shadow: 0 4px 16px #0002;
+}
+.otlegend i,
+.ottip i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.ort .otlegend button {
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+}
+.ort .otdetail {
+  background: var(--wash);
+  border-radius: 8px;
+  padding: 10px;
+  justify-content: space-around;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.ort .otconnect {
+  padding: 13px;
+  background: var(--wash);
+  border-radius: 10px;
+}
+.ort .otconnect input {
+  flex: 1;
+}
+.ort a {
+  color: var(--blue);
+}
+.ort .otlist {
+  overflow: auto;
+  max-height: 255px;
+}
+.ort .otlist button {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr minmax(90px, auto);
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ort meter {
+  width: 100%;
+  min-width: 0;
+}
+.ort .otlist b {
+  text-align: right;
+}
+.ort > small:last-child {
+  margin-top: 12px;
+}
+.otempty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: 112px;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+@container (max-width:510px) {
+  .ort .otcards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ort .otcards button {
+    padding: 9px;
+  }
+  .ort .otseg {
+    gap: 1px;
+  }
+  .ort .otseg button {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .ort .otplot {
+    height: 155px;
+  }
+  .ort .ottip {
+    font-size: 10px;
+    padding: 5px;
+    max-height: 150px;
+    overflow: auto;
+  }
+}
+.ort .otcards button:hover:not([aria-pressed='true']) {
+  background: var(--wash);
+  color: inherit;
+  border-color: var(--line);
+}
+.ort .otcards button:focus-visible,
+.ort .otgraph:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.ort .otcards i {
+  min-width: 0;
+}
+.ort .otcards div {
+  gap: 1px;
+}
+.ort .otcards button {
+  min-width: 0;
+}
+.orpolicy {
+  margin: 14px 0 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.orpolicy small {
+  margin-top: 6px;
+}
+.orchoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  background: var(--wash);
+  padding: 3px;
+  border-radius: 10px;
+}
+.orx .orchoices button {
+  border: 0;
+  font-size: 13px;
+}
+.orx .orchoices button[aria-pressed='true'] {
+  font-weight: 600;
+  background: var(--dsw-alias-bg-base, Canvas);
+  color: var(--blue);
+  box-shadow: 0 1px 4px #0001;
+}
+.or-price-note {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 8px;
+  color: color-mix(in srgb, currentColor 76%, transparent);
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, #4984df 6%, transparent);
+  border-radius: 9px;
+  margin: 0 0 5px;
+}
+.or-price-note svg {
+  color: #5984ca;
+  flex: none;
+}
+.or-price-note span {
+  flex: 1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.or-price-note button {
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+  color: #3975db;
+  background: transparent;
+  border-radius: 6px;
+}
+.or-price-note .or-note-close {
+  font-size: 18px;
+  line-height: 18px;
+  padding: 4px 7px;
+  color: inherit;
+}
+.or-price-note button:hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}

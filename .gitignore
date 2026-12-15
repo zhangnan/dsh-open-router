@@ -1,0 +1,15 @@
+.env*
+.npmrc
+.DS_Store
+node_modules/
+*.log
+*.sqlite*
+*.db*
+*.tgz
+*.pem
+*.key
+.dsh/
+profiles/
+flash-prices.json
+credentials*
+coverage/
