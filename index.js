@@ -4,11 +4,19 @@ import { activityService, usageTap } from './activity.js'
 import { createServer } from 'node:http'
 import { randomUUID } from 'node:crypto'
 import { pipeline } from 'node:stream/promises'
-import { model, ranked, weights } from './prices.js'
+import { model, ranked, weights, appName } from './prices.js'
 import { dashboard } from './dashboard.js'
 export const name = 'flash-router'
 export const inject = ['piAiProviders', 'credentials', 'webServer']
 import { selectedKey } from './keys.js'
+
+export function attributionHeaders(value) {
+  return {
+    'HTTP-Referer': 'http://localhost',
+    // Fetch accepts byte strings. Preserve UTF-8 bytes for Chinese names.
+    'X-OpenRouter-Title': Buffer.from(appName(value)).toString('latin1'),
+  }
+}
 
 export function route(body, rows, selected = model) {
   const model = selected,
@@ -18,7 +26,7 @@ export function route(body, rows, selected = model) {
   const tag = auto ? null : body.model.slice(prefix.length)
   const eligible = candidates(rows, body).filter((r) => auto || r.tag === tag)
   if (!eligible.length) throw Error('指定端点不可用或不支持请求参数')
-  const order = eligible.slice(0, auto ? 3 : 1).map((r) => r.tag)
+  const order = eligible.map((r) => r.tag)
   // Prefix matches also include descendants. Exclude siblings of the selected route.
   const ignore = rows
     .filter(
@@ -30,9 +38,8 @@ export function route(body, rows, selected = model) {
     ...body,
     model,
     provider: {
-      order,
+      ...(auto ? { sort: 'price' } : { order, allow_fallbacks: false }),
       only: order,
-      allow_fallbacks: false,
       ...(ignore.length ? { ignore } : {}),
     },
   }
@@ -166,10 +173,14 @@ export async function apply(ctx) {
           .end(JSON.stringify({ error: { message } }))
       }
       let upstream, tag
-      // Submit exactly one endpoint per attempt so a fallback never warms the wrong route.
-      for (const candidate of choices) {
-        tag = candidate.tag
-        const body = route({ ...request, model: prefix + tag }, rows, model)
+      // Price mode delegates ordering and retries to OpenRouter in one request.
+      const byPrice = auto && w.strategy === 'price'
+      const attempts = byPrice ? [request] : choices.map((r) => ({
+        ...request, model: prefix + r.tag,
+      }))
+      for (const attempt of attempts) {
+        tag = byPrice ? undefined : attempt.model.slice(prefix.length)
+        const body = route(attempt, rows, model)
         if (body.stream)
           body.stream_options = { ...body.stream_options, include_usage: true }
         upstream = await fetch(
@@ -177,6 +188,7 @@ export async function apply(ctx) {
           {
             method: 'POST',
             headers: {
+              ...attributionHeaders(w.appName),
               authorization: 'Bearer ' + key,
               'content-type': 'application/json',
             },
@@ -187,7 +199,7 @@ export async function apply(ctx) {
         )
         if (
           ![404, 429, 502, 503, 504].includes(upstream.status) ||
-          candidate === choices.at(-1)
+          attempt === attempts.at(-1)
         )
           break
         await upstream.body?.cancel()
@@ -200,9 +212,16 @@ export async function apply(ctx) {
         await pipeline(
           upstream.body,
           usageTap((u, p) => {
+            if (byPrice && p) {
+              const matches = list.filter((e) =>
+                (e.provider_name === p || e.tag === p) &&
+                available.some((r) => r.tag === e.tag),
+              )
+              if (matches.length === 1) tag = matches[0].tag
+            }
             store.remember(scope, tag, u)
             store.rememberNeeds(scopeFor(session, ref, model), request)
-            store.record(ref, model, u, p || tag)
+            store.record(ref, model, u, p || tag || 'OpenRouter')
           }),
           res,
         )

@@ -147,6 +147,11 @@ export function ledger(
     },
     remember(scope, tag, u, t = Date.now()) {
       if (!scope) return
+      // An ambiguous upstream provider cannot safely seed a later session lock.
+      if (!tag) {
+        open().prepare('DELETE FROM routing WHERE scope=?').run(scope)
+        return
+      }
       open()
         .prepare(
           'INSERT OR REPLACE INTO routing(scope,tag,t,input,output,cached) VALUES(?,?,?,?,?,?)',

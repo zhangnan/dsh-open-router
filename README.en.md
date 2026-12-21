@@ -20,6 +20,10 @@ This screenshot includes the official comparison, routing controls, balance, usa
 
 ![Full routing dashboard with usage charts and pricing controls expanded](docs/dashboard.png)
 
+## App name
+
+Open **应用名称** and save a name to send with the next chat request in `X-OpenRouter-Title`. Saving a blank name restores the default, `DSH`. The plugin sends `http://localhost` as `HTTP-Referer`.
+
 ## Models and reasoning
 
 The default is DeepSeek V4.1 Flash 1214. Use **切换模型** to search OpenRouter text chat models by name or ID. The panel manages one model at a time. Switching clears the manual pin and leaves existing chats and the default chat model unchanged. Select the new model in the chat picker.
@@ -30,7 +34,7 @@ The reasoning menu uses the same capabilities for manual and automatic routes. D
 
 - **智能省钱 — Smart savings** is the default. New chats start with configured token weights. Later decisions use the previous request's input share and cache hits when available. A new endpoint is priced as a cache miss. The cache estimate expires after five minutes. An available endpoint only changes when estimated savings exceed 5%. These heuristics cannot guarantee actual savings.
 - **会话锁定 — Session lock** retains the endpoint across restarts by conversation, model, key and request purpose. An unavailable locked endpoint raises an error. Requests without a session ID use the current estimate.
-- **实时最低价 — Lowest price** ranks current quotes at each request using configured weights. This and smart savings can try up to three candidates on selected upstream errors (404, 429, 502, 503, 504). Streaming replies are never replayed once started.
+- **实时最低价 — Lowest price** passes eligible endpoints in `provider.only` and sets [`provider.sort` to `"price"`](https://openrouter.ai/docs/guides/routing/provider-selection). OpenRouter tries the lowest price first and handles fallback. Local estimates use your configured weights and may differ. Smart savings can try up to three candidates on selected upstream errors (404, 429, 502, 503, 504). Streaming replies are never replayed once started.
 - **锁定** pins the main entry to one endpoint. Choose **恢复自动** or a strategy to clear the pin. A specific provider entry in the chat picker always targets that endpoint. Strategies affect the main entry across conversations. Tool support, context limits, caching and tiered rates vary.
 
 A quiet notice appears above the composer if a cheaper eligible endpoint exists and the current strategy retains a costlier one. It uses local quotes and the previous tool and output requirements, without a model call. It stays hidden while generating, when quotes are stale or equal, or when automatic switching is possible. Close it to mute the conversation across restarts, model changes and key changes.

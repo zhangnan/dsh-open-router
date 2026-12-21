@@ -1,7 +1,7 @@
 import { scopeFor, sessionDigest, priceNote } from './strategy.js'
 import { selectedKey, keyAction } from './keys.js'
 import { performanceData, spot } from './market.js'
-import { model, catalog, ranked, weights, saveWeights } from './prices.js'
+import { model, catalog, ranked, weights, saveWeights, appName } from './prices.js'
 export function dashboard(ctx, publish, history) {
   async function keyInfo(action) {
     const result = await keyAction(ctx, action, publish)
@@ -105,9 +105,22 @@ export function dashboard(ctx, publish, history) {
             )
               return send(403, { error: '请求来源无效' })
             let body = ''
+            req.setEncoding('utf8')
             for await (const part of req) {
               body += part
               if (body.length > 2048) throw Error()
+            }
+            if (req.headers['x-flash-view'] === 'app-name') {
+              const value = JSON.parse(body).appName
+              if (typeof value !== 'string') return send(400, { error: '请输入应用名称' })
+              let name
+              try {
+                name = appName(value)
+              } catch (e) {
+                return send(400, { error: e.message })
+              }
+              saveWeights({ ...weights(), appName: name })
+              return send(200, { appName: name })
             }
             if (req.headers['x-flash-view'] === 'price-note') {
               const { sessionId, selected, dismiss } = JSON.parse(body)
@@ -226,6 +239,7 @@ export function dashboard(ctx, publish, history) {
             fxChecked,
             statsTime,
             w: {
+              appName: appName(w.appName),
               strategy: w.strategy || 'smart',
               input: w.input,
               hit: w.hit,

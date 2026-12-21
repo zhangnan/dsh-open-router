@@ -73,7 +73,7 @@ const tabs = {
 };
 function Panel() {
   const [expanded, expand] = useState(false);
-  const [data, set] = useState(), [keys, K] = useState(), [models, M] = useState([]), [q, Q] = useState(""), [show, S] = useState(false), [draft, D] = useState(), [tab, T] = useState("\u62A5\u4EF7"), [sort, O] = useState(["cost", 1]), [msg, N] = useState(""), [busy, B] = useState(false), [filter, F] = useState(""), [adding, A] = useState(false), [err, E] = useState(""), [now, Time] = useState(Date.now());
+  const [data, set] = useState(), [keys, K] = useState(), [models, M] = useState([]), [q, Q] = useState(""), [show, S] = useState(false), [draft, D] = useState(), [nameDraft, setNameDraft] = useState(), [tab, T] = useState("\u62A5\u4EF7"), [sort, O] = useState(["cost", 1]), [msg, N] = useState(""), [busy, B] = useState(false), [filter, F] = useState(""), [adding, A] = useState(false), [err, E] = useState(""), [now, Time] = useState(Date.now());
   const revision = useRef(0), pending = useRef(false);
   async function load(force = false) {
     if (pending.current && !force) return;
@@ -133,6 +133,23 @@ function Panel() {
       revision.current++;
     };
   }, []);
+  async function saveName(e) {
+    e.preventDefault();
+    if (busy || nameDraft == null) return;
+    B(true);
+    revision.current++;
+    try {
+      const { appName } = await api("app-name", { appName: nameDraft });
+      revision.current++;
+      set((d) => ({ ...d, w: { ...d.w, appName } }));
+      setNameDraft(void 0);
+      N("\u5E94\u7528\u540D\u79F0\u5DF2\u4FDD\u5B58\uFF0C\u4E0B\u6B21\u8BF7\u6C42\u751F\u6548");
+    } catch (e2) {
+      N(e2.message);
+    } finally {
+      B(false);
+    }
+  }
   async function save(patch) {
     B(true);
     N("\u6B63\u5728\u66F4\u65B0\u2026");
@@ -244,7 +261,7 @@ function Panel() {
       onClick: () => save({ strategy: key, pin: "" })
     },
     label
-  )))), /* @__PURE__ */ React.createElement("small", null, w.pin ? "\u624B\u52A8\u9501\u5B9A\u81F3 " + w.pin + "\u3002\u9009\u62E9\u4E0A\u65B9\u7B56\u7565\u53EF\u89E3\u9664\u3002" : w.strategy === "session" ? "\u6BCF\u4E2A\u4F1A\u8BDD\u6CBF\u7528\u4E0A\u6B21\u81EA\u52A8\u8DEF\u7531\u7684\u7AEF\u70B9\uFF0C\u65B0\u4F1A\u8BDD\u6309\u62A5\u4EF7\u9009\u62E9\u3002\u9501\u5B9A\u7AEF\u70B9\u4E0D\u53EF\u7528\u65F6\u6682\u505C\uFF0C\u5207\u6362\u7B56\u7565\u53EF\u89E3\u9664\u3002" : w.strategy === "price" ? "\u6BCF\u6B21\u8BF7\u6C42\u6309\u914D\u7F6E\u6BD4\u4F8B\u9009\u53D6\u6700\u4F4E\u62A5\u4EF7\uFF0C\u53EF\u80FD\u56E0\u66F4\u6362\u7AEF\u70B9\u5931\u53BB\u7F13\u5B58\u3002" : "\u6839\u636E\u4E0A\u4E00\u8F6E\u7528\u91CF\u4F30\u7B97\u7F13\u5B58\u6536\u76CA\u3002\u5207\u6362\u7AEF\u70B9\u6309\u65E0\u7F13\u5B58\u8BA1\uFF0C\u9884\u8BA1\u8282\u7701\u8D85\u8FC7 5% \u624D\u5207\u6362\u3002"), /* @__PURE__ */ React.createElement("small", null, "\u7B56\u7565\u9002\u7528\u4E8E\u6240\u6709\u4F1A\u8BDD\u7684\u4E3B\u6A21\u578B\u9009\u9879\u3002\u53C2\u8003\u4EF7\u6309\u914D\u7F6E\u6BD4\u4F8B\u8BA1\u7B97\uFF0C\u5355\u72EC\u6307\u5B9A\u7684\u7AEF\u70B9\u4F18\u5148\u3002")), /* @__PURE__ */ React.createElement("div", { className: "orgrid" }, card(
+  )))), /* @__PURE__ */ React.createElement("small", null, w.pin ? "\u624B\u52A8\u9501\u5B9A\u81F3 " + w.pin + "\u3002\u9009\u62E9\u4E0A\u65B9\u7B56\u7565\u53EF\u89E3\u9664\u3002" : w.strategy === "session" ? "\u6BCF\u4E2A\u4F1A\u8BDD\u6CBF\u7528\u4E0A\u6B21\u81EA\u52A8\u8DEF\u7531\u7684\u7AEF\u70B9\uFF0C\u65B0\u4F1A\u8BDD\u6309\u62A5\u4EF7\u9009\u62E9\u3002\u9501\u5B9A\u7AEF\u70B9\u4E0D\u53EF\u7528\u65F6\u6682\u505C\uFF0C\u5207\u6362\u7B56\u7565\u53EF\u89E3\u9664\u3002" : w.strategy === "price" ? "\u7531 OpenRouter \u6309\u4EF7\u683C\u4ECE\u4F4E\u5230\u9AD8\u5C1D\u8BD5\u53EF\u7528\u7AEF\u70B9\u3002\u9762\u677F\u6309\u914D\u7F6E\u6BD4\u4F8B\u4F30\u7B97\uFF0C\u5B9E\u9645\u9009\u62E9\u53EF\u80FD\u4E0D\u540C\u3002" : "\u6839\u636E\u4E0A\u4E00\u8F6E\u7528\u91CF\u4F30\u7B97\u7F13\u5B58\u6536\u76CA\u3002\u5207\u6362\u7AEF\u70B9\u6309\u65E0\u7F13\u5B58\u8BA1\uFF0C\u9884\u8BA1\u8282\u7701\u8D85\u8FC7 5% \u624D\u5207\u6362\u3002"), /* @__PURE__ */ React.createElement("small", null, "\u7B56\u7565\u9002\u7528\u4E8E\u6240\u6709\u4F1A\u8BDD\u7684\u4E3B\u6A21\u578B\u9009\u9879\u3002\u53C2\u8003\u4EF7\u6309\u914D\u7F6E\u6BD4\u4F8B\u8BA1\u7B97\uFF0C\u5355\u72EC\u6307\u5B9A\u7684\u7AEF\u70B9\u4F18\u5148\u3002")), /* @__PURE__ */ React.createElement("div", { className: "orgrid" }, card(
     w.pin ? "\u624B\u52A8\u9501\u5B9A" : "\u6700\u4F4E\u53C2\u8003\u4EF7",
     currency(active?.cost),
     active?.tag || "\u6682\u65E0\u53EF\u7528\u7AEF\u70B9"
@@ -302,7 +319,18 @@ function Panel() {
   ), card(
     "\u5BC6\u94A5\u5269\u4F59",
     keys.remaining == null ? "\u672A\u8BBE\u9650\u989D" : money(keys.remaining)
-  ), card("\u4ECA\u65E5\u7528\u91CF", money(keys.daily)), card("\u672C\u5468\u7528\u91CF", money(keys.weekly)), card("\u672C\u6708\u7528\u91CF", money(keys.monthly))), /* @__PURE__ */ React.createElement("small", null, "\u7D2F\u8BA1 ", money(keys.usage), " \xB7 \u6709\u6548\u9884\u7B97\u5269\u4F59 ", money(keys.budget), " \xB7 \u91CD\u7F6E\u5468\u671F", " ", { daily: "\u6BCF\u65E5", weekly: "\u6BCF\u5468", monthly: "\u6BCF\u6708" }[keys.reset] || "\u672A\u8BBE\u7F6E", " ", "\xB7 \u4E0B\u6B21\u91CD\u7F6E ", date(keys.resets), " \xB7 \u5230\u671F", " ", keys.expires ? date(keys.expires) : "\u672A\u8BBE\u7F6E", " \xB7 \u514D\u8D39\u8BF7\u6C42\u4ECA\u65E5\u5269\u4F59 ", keys.free?.remaining ?? "\u2014", " \xB7 \u66F4\u65B0\u4E8E", " ", clock(keys.at))) : /* @__PURE__ */ React.createElement("small", null, keys === void 0 ? "\u6B63\u5728\u8BFB\u53D6\u989D\u5EA6\u2026" : keys && !keys.ref ? "\u65E0\u9700\u5BC6\u94A5\u5373\u53EF\u67E5\u770B\u884C\u60C5\u3002\u6DFB\u52A0\u5E76\u9A8C\u8BC1\u5BC6\u94A5\u540E\u5373\u53EF\u5728\u4F1A\u8BDD\u4E2D\u4F7F\u7528\u8DEF\u7531\u3002" : "\u5BC6\u94A5\u6216\u8D26\u6237\u6682\u4E0D\u53EF\u7528"), expanded && /* @__PURE__ */ React.createElement(Trends, { key: keys?.ref || "empty", rate, account: keys }))), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u8BA1\u4EF7\u53C2\u6570\u4E0E\u8DEF\u7531\u3000", w.pin || modes[w.strategy]), /* @__PURE__ */ React.createElement("div", { className: "orbox" }, /* @__PURE__ */ React.createElement("div", { className: "orline" }, [
+  ), card("\u4ECA\u65E5\u7528\u91CF", money(keys.daily)), card("\u672C\u5468\u7528\u91CF", money(keys.weekly)), card("\u672C\u6708\u7528\u91CF", money(keys.monthly))), /* @__PURE__ */ React.createElement("small", null, "\u7D2F\u8BA1 ", money(keys.usage), " \xB7 \u6709\u6548\u9884\u7B97\u5269\u4F59 ", money(keys.budget), " \xB7 \u91CD\u7F6E\u5468\u671F", " ", { daily: "\u6BCF\u65E5", weekly: "\u6BCF\u5468", monthly: "\u6BCF\u6708" }[keys.reset] || "\u672A\u8BBE\u7F6E", " ", "\xB7 \u4E0B\u6B21\u91CD\u7F6E ", date(keys.resets), " \xB7 \u5230\u671F", " ", keys.expires ? date(keys.expires) : "\u672A\u8BBE\u7F6E", " \xB7 \u514D\u8D39\u8BF7\u6C42\u4ECA\u65E5\u5269\u4F59 ", keys.free?.remaining ?? "\u2014", " \xB7 \u66F4\u65B0\u4E8E", " ", clock(keys.at))) : /* @__PURE__ */ React.createElement("small", null, keys === void 0 ? "\u6B63\u5728\u8BFB\u53D6\u989D\u5EA6\u2026" : keys && !keys.ref ? "\u65E0\u9700\u5BC6\u94A5\u5373\u53EF\u67E5\u770B\u884C\u60C5\u3002\u6DFB\u52A0\u5E76\u9A8C\u8BC1\u5BC6\u94A5\u540E\u5373\u53EF\u5728\u4F1A\u8BDD\u4E2D\u4F7F\u7528\u8DEF\u7531\u3002" : "\u5BC6\u94A5\u6216\u8D26\u6237\u6682\u4E0D\u53EF\u7528"), expanded && /* @__PURE__ */ React.createElement(Trends, { key: keys?.ref || "empty", rate, account: keys }))), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u5E94\u7528\u540D\u79F0\u3000", w.appName), /* @__PURE__ */ React.createElement("form", { className: "orbox", onSubmit: saveName }, /* @__PURE__ */ React.createElement("div", { className: "orline" }, /* @__PURE__ */ React.createElement(
+    "input",
+    {
+      "aria-label": "\u5E94\u7528\u540D\u79F0",
+      style: { flex: 1, minWidth: 0 },
+      placeholder: "DSH",
+      maxLength: 100,
+      disabled: busy,
+      value: nameDraft ?? w.appName,
+      onChange: (e) => setNameDraft(e.target.value)
+    }
+  ), /* @__PURE__ */ React.createElement("button", { type: "submit", disabled: busy || nameDraft == null }, "\u4FDD\u5B58\u540D\u79F0")), /* @__PURE__ */ React.createElement("small", null, "\u968F\u5BF9\u8BDD\u8BF7\u6C42\u53D1\u9001\u7ED9 OpenRouter\u3002\u6E05\u7A7A\u540E\u4FDD\u5B58\u53EF\u6062\u590D\u9ED8\u8BA4\u540D\u79F0 DSH\u3002"))), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u8BA1\u4EF7\u53C2\u6570\u4E0E\u8DEF\u7531\u3000", w.pin || modes[w.strategy]), /* @__PURE__ */ React.createElement("div", { className: "orbox" }, /* @__PURE__ */ React.createElement("div", { className: "orline" }, [
     ["input", "\u8F93\u5165\u5360\u6BD4"],
     ["hit", "\u8F93\u5165\u7F13\u5B58\u547D\u4E2D\u7387"]
   ].map(([k, label]) => /* @__PURE__ */ React.createElement("label", { key: k }, label, " ", /* @__PURE__ */ React.createElement(

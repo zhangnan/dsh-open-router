@@ -60,6 +60,7 @@ function Panel() {
     [q, Q] = useState(''),
     [show, S] = useState(false),
     [draft, D] = useState(),
+    [nameDraft, setNameDraft] = useState(),
     [tab, T] = useState('报价'),
     [sort, O] = useState(['cost', 1]),
     [msg, N] = useState(''),
@@ -130,6 +131,23 @@ function Panel() {
       revision.current++
     }
   }, [])
+  async function saveName(e) {
+    e.preventDefault()
+    if (busy || nameDraft == null) return
+    B(true)
+    revision.current++
+    try {
+      const { appName } = await api('app-name', { appName: nameDraft })
+      revision.current++
+      set((d) => ({ ...d, w: { ...d.w, appName } }))
+      setNameDraft(undefined)
+      N('应用名称已保存，下次请求生效')
+    } catch (e) {
+      N(e.message)
+    } finally {
+      B(false)
+    }
+  }
   async function save(patch) {
     B(true)
     N('正在更新…')
@@ -376,7 +394,7 @@ function Panel() {
             : w.strategy === 'session'
               ? '每个会话沿用上次自动路由的端点，新会话按报价选择。锁定端点不可用时暂停，切换策略可解除。'
               : w.strategy === 'price'
-                ? '每次请求按配置比例选取最低报价，可能因更换端点失去缓存。'
+                ? '由 OpenRouter 按价格从低到高尝试可用端点。面板按配置比例估算，实际选择可能不同。'
                 : '根据上一轮用量估算缓存收益。切换端点按无缓存计，预计节省超过 5% 才切换。'}
         </small>
         <small>
@@ -502,6 +520,24 @@ function Panel() {
             <Trends key={keys?.ref || 'empty'} rate={rate} account={keys} />
           )}
         </div>
+      </details>
+      <details>
+        <summary>应用名称　{w.appName}</summary>
+        <form className="orbox" onSubmit={saveName}>
+          <div className="orline">
+            <input
+              aria-label="应用名称"
+              style={{ flex: 1, minWidth: 0 }}
+              placeholder="DSH"
+              maxLength={100}
+              disabled={busy}
+              value={nameDraft ?? w.appName}
+              onChange={(e) => setNameDraft(e.target.value)}
+            />
+            <button type="submit" disabled={busy || nameDraft == null}>保存名称</button>
+          </div>
+          <small>随对话请求发送给 OpenRouter。清空后保存可恢复默认名称 DSH。</small>
+        </form>
       </details>
       <details>
         <summary>计价参数与路由　{w.pin || modes[w.strategy]}</summary>

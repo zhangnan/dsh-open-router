@@ -39,7 +39,8 @@ export function plan(rows, w, previous, now = Date.now()) {
       ? rows.filter((r) => r.tag === previous.tag)
       : rows.slice(0, 1)
   }
-  if (w.strategy === 'price' || !previous) return rows.slice(0, 3)
+  if (w.strategy === 'price') return rows
+  if (!previous) return rows.slice(0, 3)
   const input =
     previous.input > 0 && previous.output >= 0 && previous.output != null
       ? (100 * previous.input) / (previous.input + previous.output)
@@ -75,6 +76,7 @@ export function priceNote({
 }) {
   if (selected !== id && !selected.startsWith(id + '@')) return null
   const manual = selected === id ? w.pin : selected.slice(id.length + 1)
+  if (!manual && w.strategy === 'price') return null
   const tag = manual || previous?.tag
   if (!tag) return null
   const available = candidates(rows, request)

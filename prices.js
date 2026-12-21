@@ -7,6 +7,11 @@ const settings = join(
   process.env.DSH_HOME || join(homedir(), '.dsh'),
   'profiles/web/flash-prices.json',
 )
+export function appName(value = '') {
+  if (typeof value !== 'string' || value.length > 100 || /[\x00-\x1f\x7f]/.test(value))
+    throw Error('应用名称不能超过 100 个字符或包含控制字符')
+  return value.trim() || 'DSH'
+}
 export function weights() {
   try {
     return validate(JSON.parse(readFileSync(settings, 'utf8')))
